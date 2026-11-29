@@ -1,4 +1,4 @@
-# 🏛️ [Project Name]
+# 🏛️ SchemeGo
 
 > 🚀 Real-Time Government Scheme Discovery, Eligibility Intelligence & Smart Opportunity Alerts
 
@@ -15,7 +15,7 @@
 
 Finding government scholarships, startup subsidies, welfare benefits, and business grants shouldn't require searching dozens of websites and decoding complicated eligibility rules.
 
-**[Project Name]** acts as an intelligent opportunity discovery engine that continuously searches active government schemes, understands eligibility requirements, asks only the missing questions, calculates approval potential, and alerts users whenever new matching schemes appear.
+**SchemeGo** acts as an intelligent opportunity discovery engine that continuously searches active government schemes, understands eligibility requirements, asks only the missing questions, calculates approval potential, and alerts users whenever new matching schemes appear.
 
 Think of it as:
 
