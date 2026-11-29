@@ -52,7 +52,7 @@ main{padding:28px 34px;min-width:0}
 <div id="app"></div><div id="toast"></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const API=localStorage.getItem('api')||'https://schemego-git-main-the-watchers1.vercel.app'; // change here or: localStorage.api='https://your-backend'
+const API=localStorage.getItem('api')||'https://schemego-ashy.vercel.app'; // change here or: localStorage.api='https://your-backend'
 let tok=localStorage.getItem('tok'),S={view:'landing',su:{country:'India'},step:0,opts:{},me:null,fp:{},unread:0};
 async function api(p,m='GET',b){
   const r=await fetch(API+p,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
