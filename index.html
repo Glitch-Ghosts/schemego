@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-t="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchemeGo</title>
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#0a1a44;--mut:#5a6a93;--pri:#14286e;--acc:#2563ff;--bd:#d6e0ff;--sh:0 10px 30px rgba(37,99,255,.15);--in:#f1f5ff}
+[data-t=dark]{--bg:#04060c;--card:#0b1430;--tx:#eaf1ff;--mut:#8fa3d6;--pri:#3b82f6;--acc:#38bdf8;--bd:#1b2b5c;--sh:0 10px 34px rgba(56,130,255,.28);--in:#0a1226}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55% 45% at 85% 0,color-mix(in srgb,var(--acc) 24%,transparent),transparent),radial-gradient(45% 40% at 0 100%,color-mix(in srgb,var(--pri) 30%,transparent),transparent)}
+h1,h2,h3,h4{font-weight:800;margin:.4em 0}h1{font-size:2rem}h2{font-size:1.35rem}
+.mut{color:var(--mut)}small{color:var(--mut)}a{color:var(--acc);font-weight:700;cursor:pointer}
+.grad{background:linear-gradient(90deg,var(--pri),var(--acc),#a855f7,var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sw 6s linear infinite}
+@keyframes sw{to{background-position:200% 0}}@keyframes rb{to{background-position:0 0,300% 0}}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.08),transparent 45%),var(--card);border:1px solid var(--bd);border-radius:18px;padding:24px;box-shadow:var(--sh)}
+.rb{border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#ff3b3b,#ff9f1c,#ffe14d,#2ecc71,#18c5ff,#3b82f6,#a855f7,#ff3b3b) border-box;background-size:100% 100%,300% 100%;animation:rb 5s linear infinite}
+.btn,.btn2,.mini{border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:1rem;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--acc),var(--pri));box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 40%,transparent)}
+.btn2{background:var(--in);color:var(--tx);border:1px solid var(--bd);box-shadow:none}.mini{padding:6px 12px;font-size:.8rem;margin-top:6px}
+.btn:focus-visible,.btn2:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.f{display:block;margin:14px 0}.f span{display:block;font-weight:700;margin-bottom:6px}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:1rem}
+.row{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.center{min-height:100vh;display:grid;place-items:center;padding:20px;text-align:center}.pg{width:min(560px,100%);text-align:left}
+.hero h1{font-size:clamp(3rem,10vw,6rem);margin:0}.hero .btn,.hero .btn2{display:block;width:260px;margin:14px auto;font-size:1.1rem}
+#th{position:fixed;top:14px;right:14px;z-index:9;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:1.2rem;cursor:pointer;box-shadow:var(--sh)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9;display:grid;gap:8px}
+#toast div{padding:12px 18px;border-radius:12px;background:var(--pri);color:#fff;font-weight:700;box-shadow:var(--sh)}#toast .e{background:#dc2626}
+.dash{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{position:sticky;top:0;height:100vh;padding:24px 16px;display:flex;flex-direction:column;gap:6px;background:var(--card);border-right:1px solid var(--bd);text-align:center}
+.av{width:92px;height:92px;margin:0 auto;border-radius:50%;background:var(--in);border:3px solid var(--acc);display:grid;place-items:center}
+aside a{display:block;text-align:left;padding:12px 14px;border-radius:12px;color:var(--tx);text-decoration:none}aside a:hover,aside a.on{background:linear-gradient(135deg,var(--acc),var(--pri));color:#fff}
+aside .lo{margin-top:auto;background:#dc2626;color:#fff;text-align:center}.dot{background:#ef4444;color:#fff;border-radius:99px;padding:1px 8px;margin-left:8px;font-size:.75rem}
+main{padding:28px 34px;min-width:0}
+.sb{display:flex;gap:10px;margin:14px 0 26px}.sb input{flex:1}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.cat{--c:#2563ff;border-radius:20px;padding:24px;min-height:130px;color:#fff;font-weight:800;font-size:1.15rem;cursor:pointer;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 50%,#000));box-shadow:var(--sh);transition:.2s}
+.cat:hover{transform:translateY(-4px);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c)}.cat i{font-style:normal;font-size:2rem;display:block}.cat small{color:#ffffffcc}
+.list{display:grid;gap:14px}.sc{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--bd)}
+.sc h4{margin:0 0 6px}.sc p{margin:.3em 0}
+.bd{display:inline-block;padding:4px 12px;border-radius:99px;color:#fff;font-weight:800;font-size:.85rem;margin:6px 8px 4px 0}.green{background:#16a34a}.yellow{background:#eab308;color:#222}.red{background:#dc2626}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.grid div{padding:14px;border-radius:12px;background:var(--in)}.grid b{display:block;color:var(--mut);font-size:.85rem}
+.sk{height:90px;border-radius:16px;margin:12px 0;background:linear-gradient(90deg,var(--in),var(--bd),var(--in));background-size:200% 100%;animation:sw 1.4s linear infinite}
+.tag{font-size:.75rem;padding:2px 10px;border-radius:99px;background:var(--in);border:1px solid var(--bd);margin-left:8px}
+@media(max-width:820px){.dash{grid-template-columns:1fr}aside{position:static;height:auto}.sc{grid-template-columns:1fr}main{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<button id="th" data-a="theme" aria-label="Change theme">🌙</button>
+<div id="app"></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API=localStorage.getItem('api')||'http://localhost:8000'; // change here or: localStorage.api='https://your-backend'
+let tok=localStorage.getItem('tok'),S={view:'landing',su:{country:'India'},step:0,opts:{},me:null,fp:{},unread:0};
+async function api(p,m='GET',b){
+  const r=await fetch(API+p,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});
+  let d={};try{d=await r.json()}catch{}
+  if(!r.ok){if(r.status===401&&tok&&!p.startsWith('/auth'))A.logout(1);
+    throw new Error(typeof d.detail==='string'?d.detail:Array.isArray(d.detail)?d.detail.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; '):'Error '+r.status)}
+  return d}
+function toast(m,e){const d=document.createElement('div');d.textContent=m;if(e)d.className='e';$('#toast').append(d);setTimeout(()=>d.remove(),e?6000:3500)}
+const val=id=>($('#'+id)||{}).value;
+const fld=(k,l,t='text',o,v='')=>`<label class=f><span>${l}</span>${t==='sel'?`<select id="${k}"><option value="">Select…</option>${(o||[]).map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input id="${k}" type="${t}" value="${esc(v)}" autocomplete="off">`}</label>`;
+const ICON={'graduation-cap':'🎓',briefcase:'💼',palette:'🎨',sprout:'🌱',rocket:'🚀','heart-handshake':'🤝',hammer:'🛠️',home:'🏠','heart-pulse':'🩺',users:'👵'};
+const LBL={highly_recommended:'Highly recommended',recommended:'Recommended',poorly_recommended:'Poorly recommended'};
+const skel=(m)=>(m?`<p class=mut>${m}</p>`:'')+'<div class=sk></div><div class=sk></div><div class=sk></div>';
+const wrap=h=>`<div class=center>${h}</div>`;
+const STEPS=[['Personal details',[['name','Full name'],['username','Username (optional)'],['email','Email','email'],['phone','Phone (optional)','tel'],['gender','Gender','sel','genders'],['age','Age','number'],['password','Password (min 8 characters)','password']]],
+['Family details',[['country','Country'],['state','State / Region','sel','states']]],
+['Social details',[['category','Category','sel','categories']]],
+['Education details',[['education','Education level','sel','education_levels']]],
+['Financial details',[['annual_income','Annual family income (₹)','number']]]];
+const LAB={name:'Name',username:'Username',email:'Email',phone:'Phone',gender:'Gender',age:'Age',country:'Country',state:'State',category:'Category',education:'Education',annual_income:'Annual family income (₹)'};
+const grid=o=>`<div class=grid>${Object.entries(o).filter(([k])=>LAB[k]).map(([k,v])=>`<div><b>${LAB[k]}</b>${esc(v)}</div>`).join('')}</div>`;
+
+/* ---------- cards ---------- */
+const card=s=>`<div class=sc><div><h4>${esc(s.name)}</h4><p class=mut>${esc(s.benefits)}</p>${s.chance_percent!=null?`<span class="bd ${s.badge_color}">${LBL[s.recommendation]} · ${s.chance_percent}%</span>`:''}${s.last_date?`<br><small>Last date to apply: ${esc(s.last_date)}</small>`:''}${s.opening_date?`<br><small>Opens: ${esc(s.opening_date)}</small>`:''}</div>
+<div><p>${esc(s.description)}</p>${s.official_link?`<a href="${esc(s.official_link)}" target=_blank rel=noopener>Official page ↗</a>${s.link_verified?'':' <small>(unverified)</small>'}<br>`:''}<button class=mini data-a=cart data-id=${s.id}>${s.in_cart?'In cart ✓':'+ Add to cart'}</button></div></div>`;
+const sec=(t,a)=>a&&a.length?`<h2>${t}</h2><div class=list>${a.map(card).join('')}</div>`:'';
+const combo=c=>`<div class="sc rb"><div><h4>${c.scheme_names.map(esc).join(' + ')}</h4><span class="bd green">Avg chance ${c.average_chance_percent}%</span></div><div>${c.benefit_summary.map(b=>`<p>${esc(b)}</p>`).join('')}</div></div>`;
+
+/* ---------- views ---------- */
+const V={};
+V.landing=()=>wrap(`<div class=hero><h1 class=grad>SchemeGo</h1><p class=mut style="font-size:1.15rem">Every government scheme you qualify for, found live.</p><button class=btn data-a=toLogin>Login</button><button class=btn2 data-a=toSignup>Sign up</button></div>`);
+V.login=()=>wrap(`<div class="card rb pg"><h1>Login</h1>${fld('u','Username or email')}${fld('p','Password','password')}
+<label class=f><span>Captcha: <b id=cq>${esc(S.cap?.question||'loading…')}</b></span><input id=c inputmode=numeric placeholder="Your answer"></label>
+<a data-a=forgot style="font-size:.9rem">Forgot password?</a>
+<div class=row><button class=btn2 data-a=go data-v=landing>Back</button><button class=btn data-a=login>Login</button></div></div>`);
+V.forgot=()=>{const g=S.fp.stage||1;return wrap(`<div class="card rb pg"><h1>Reset password</h1>`+(g==1?`<p class=mut>We'll send an OTP to your registered email.</p>${fld('fi','Username or email')}<div class=row><button class=btn2 data-a=toLogin>Back</button><button class=btn data-a=fsend>Send OTP</button></div>`
+:g==2?`${fld('fo','Enter the OTP we sent you')}<div class=row><button class=btn2 data-a=forgot>Back</button><button class=btn data-a=fverify>Verify OTP</button></div>`
+:g==3?`${fld('n1','New password','password')}${fld('n2','Confirm password','password')}<div class=row><span></span><button class=btn data-a=freset>Change password</button></div>`
+:`<h2 style="color:#16a34a">Password changed ✓</h2><button class=btn data-a=toLogin>Go to login page</button>`)+`</div>`)};
+V.signup=()=>{const st=S.step;
+  if(st===5)return wrap(`<div class="card rb pg"><h1>Overview</h1><p class=mut>Check your details before submitting.</p>${grid(S.su)}<div class=row><button class=btn2 data-a=edit>Edit</button><button class=btn data-a=submit>Submit</button></div></div>`);
+  const [t,fs]=STEPS[st];
+  return wrap(`<div class="card rb pg"><h1>${t}</h1><p class=mut>Step ${st+1} of 5</p>${fs.map(([k,l,ty,o])=>fld(k,l,ty||'text',o?S.opts[o]:[],S.su[k]??'')).join('')}<div class=row>${st?'<button class=btn2 data-a=back>Back</button>':'<button class=btn2 data-a=go data-v=landing>Cancel</button>'}<button class=btn data-a=next>Next</button></div></div>`)};
+V.cred=()=>wrap(`<div class="card rb pg"><h1>You're registered 🎉</h1><p class=mut>Use these to log in:</p>${grid({username:S.cred.username,email:S.cred.email})}
+${S.cp?`${fld('np','New password','password')}<button class=btn data-a=savepw>Save password</button>`:'<p><a data-a=cpw>Change password</a></p>'}
+<div class=row><span></span><button class=btn data-a=toLogin2>Go to login page</button></div></div>`);
+V.bye=()=>wrap(`<div><h1 class=grad style="font-size:4rem">Thank you</h1><p class=mut style="font-size:1.3rem">SchemeGo will welcome you again</p><button class="btn2 rb" data-a=toLogin style="margin-top:24px;font-size:.9rem">Login again</button></div>`);
+
+const NAV=[['home','🏠','Home'],['profile','👤','Profile'],['notifs','🔔','Notifications'],['schemes','🧾','Schemes'],['help','💬','Help & Support'],['subs','⭐','Subscribed categories']];
+const dash=b=>`<div class=dash><aside><div class=av><svg width=52 height=52 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=1.6 style="color:var(--acc)"><circle cx=12 cy=8 r=4 /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><h3>${esc(S.me?.name||'')}</h3>
+${NAV.map(([v,i,l])=>`<a data-a=nav data-v=${v} class="${S.view===v?'on':''}">${i} ${l}${v==='notifs'&&S.unread?`<b class=dot>${S.unread}</b>`:''}</a>`).join('')}<a class=lo data-a=logout>⏻ Logout</a></aside><main>${b}</main></div>`;
+V.home=()=>{const d=S.data;return dash(`<h1 class=grad>Looking for a category?</h1><div class=sb><input id=sq placeholder="Search anything, e.g. Event Decoration Business or B.Tech Robotics"><button class=btn data-a=search>Search</button></div>`+(d?`<div class=cats>${d.categories.map(c=>`<div class=cat style="--c:${esc(c.color)}" data-a=cat data-slug="${esc(c.slug)}" data-n="${esc(c.name)}" tabindex=0><i>${ICON[c.icon]||'✨'}</i>${esc(c.name)}${c.subscribed?'<br><small>Subscribed ✓</small>':''}</div>`).join('')}</div>${sec('Recommended schemes',d.recommended_schemes)}`:skel()))};
+V.cat=()=>{const d=S.d;if(!d)return dash(`<h1>${esc(S.catName)}</h1>`+skel('Searching live government sources. This can take up to 30 seconds…'));
+  const r=d.results;
+  return dash(`<h1>${esc(d.category.name)}${d.category.is_temporary?'<span class=tag>Temporary category</span>':''}</h1><p class=mut>${d.schemes_found} schemes found for your region.</p>
+${d.questions.length?`<div class="card rb"><h2>A few quick questions</h2><p class=mut>Only what's needed to check your eligibility.</p>${d.questions.map(q=>fld('q_'+q.key,esc(q.label)+(q.unit?` (${esc(q.unit)})`:''),q.type==='number'?'number':q.type==='text'?'text':'sel',q.type==='boolean'?['Yes','No']:q.options)).join('')}<button class=btn data-a=answer>Check my eligibility</button></div>`:''}
+${sec('Top recommended schemes',r.top_recommended)}${r.combinable_schemes.length?`<h2>Combine these schemes</h2><div class=list>${r.combinable_schemes.map(combo).join('')}</div>`:''}${sec('All other eligible schemes',r.other_eligible)}
+${r.eligible_count===0?sec('Schemes found',d.schemes_preview):''}
+<div class=row><button class=btn2 data-a=nav data-v=home>Back to home</button><button class=btn data-a=sub>Subscribe to this criteria</button></div>`)};
+V.profile=()=>{const u=S.data;if(!u)return dash(skel());
+  const ex=Object.entries(u.extra_profile||{});
+  return dash(`<h1>Profile</h1><div class="card rb">${S.edit?`${fld('e_name','Name','text',0,u.name)}${fld('e_phone','Phone','tel',0,u.phone||'')}${fld('e_state','State','sel',S.opts.states,u.state)}${fld('e_annual_income','Annual family income (₹)','number',0,u.annual_income)}${fld('e_category','Category','sel',S.opts.categories,u.category)}${fld('e_gender','Gender','sel',S.opts.genders,u.gender)}${fld('e_age','Age','number',0,u.age)}${fld('e_education','Education','sel',S.opts.education_levels,u.education)}<div class=row><button class=btn2 data-a=edp>Cancel</button><button class=btn data-a=savep>Save changes</button></div>`
+  :`${grid(u)}${ex.length?`<h2>Saved answers</h2><div class=grid>${ex.map(([k,v])=>`<div><b>${esc(k.replace(/_/g,' '))}</b>${esc(v===true?'Yes':v===false?'No':v)}</div>`).join('')}</div>`:''}<div class=row><button class=btn data-a=edp>Edit</button></div>`}</div>`)};
+V.notifs=()=>{const d=S.data;return dash(`<h1>Notifications</h1>`+(!d?skel():d.items.length?`<div class=list>${d.items.map(n=>`<div class="sc ${n.is_read?'':'rb'}" data-a=read data-id=${n.id}><div><h4>${esc(n.title)}</h4><p>${esc(n.message)}</p></div><div>${n.last_date_to_apply?`<p><b>Last date to apply:</b> ${esc(n.last_date_to_apply)}</p>`:''}${n.scheme?.official_link?`<a href="${esc(n.scheme.official_link)}" target=_blank rel=noopener>Open scheme ↗</a>`:''}</div></div>`).join('')}</div>`:'<p class=mut>No alerts yet. Subscribe to a category and we will tell you when a new scheme matches you.</p>')+(d?.items.some(n=>!n.is_read)?'<button class=btn2 data-a=readall>Mark all as read</button>':''))};
+V.schemes=()=>{const d=S.data;return dash(`<h1>Schemes</h1>`+(!d?skel():sec('Your scheme cart',d.cart)+sec('Closing soon',d.closing_soon)+sec('Upcoming schemes',d.upcoming)+sec('Recently added',d.recently_added)+(Object.values(d).every(a=>!a.length)?'<p class=mut>Nothing here yet. Subscribe to a category to fill this page.</p>':'')))};
+V.help=()=>{const d=S.data;return dash(`<h1>Help & Support</h1>`+(!d?skel():`<div class=card><h2>${esc(d.t.title)}</h2><p>${esc(d.t.text)}</p></div><h2>Frequently asked</h2><div class=list>${d.f.faq.map(x=>`<div class=card><b>${esc(x.q)}</b><p class=mut>${esc(x.a)}</p></div>`).join('')}</div><div class=row><button class=btn style="background:#dc2626" data-a=del>Delete account</button></div>`))};
+V.subs=()=>{const d=S.data;return dash(`<h1>Subscribed categories</h1>`+(!d?skel():d.items.length?`<div class=cats>${d.items.map(s=>`<div class="card rb"><h3>${esc(s.category_name)}${s.is_temporary?'<span class=tag>Temporary</span>':''}</h3><p class=mut>${s.active_schemes} active schemes</p><button class=mini data-a=cat data-n="${esc(s.category_name)}">Open</button> <button class=mini style="background:#dc2626" data-a=unsub data-id=${s.id}>Unsubscribe</button></div>`).join('')}</div>`:'<p class=mut>You have not subscribed to any category yet.</p>'))};
+
+/* ---------- engine ---------- */
+function render(){$('#app').innerHTML=(V[S.view]||V.landing)()}
+function go(v){S.view=v;render()}
+const L={home:()=>api('/home'),profile:()=>api('/me'),notifs:()=>api('/notifications'),schemes:()=>api('/schemes/overview'),subs:()=>api('/subscriptions'),help:async()=>({t:await api('/support/terms'),f:await api('/support/faq')})};
+async function nav(v){S.view=v;S.data=null;S.edit=0;render();
+  try{const[d,u]=await Promise.all([L[v](),api('/notifications/unread-count').catch(()=>({count:0}))]);S.unread=u.count;S.data=d;if(v==='home')S.me={...S.me,name:d.user.name};if(v==='profile')S.me=d;if(S.view===v)render()}catch(e){toast(e.message,1)}}
+const loadCap=()=>api('/auth/captcha').then(c=>{S.cap=c;const q=$('#cq');if(q)q.textContent=c.question}).catch(e=>toast('Cannot reach the backend at '+API+' ('+e.message+')',1));
+async function openCat(body,name){S.view='cat';S.d=null;S.catName=name;render();
+  try{S.d=await api('/discover','POST',body);}catch(e){toast(e.message,1);return nav('home')}render()}
+
+const A={
+  theme(){const t=document.documentElement.dataset.t==='dark'?'light':'dark';document.documentElement.dataset.t=t;$('#th').textContent=t==='dark'?'☀️':'🌙';localStorage.setItem('theme',t)},
+  go:(d)=>go(d.v),nav:(d)=>nav(d.v),
+  toLogin(){S.fp={};loadCap();go('login')},
+  toLogin2(){A.logout(1,1)},
+  toSignup(){S.step=0;go('signup')},
+  async login(){try{const r=await api('/auth/login','POST',{identifier:val('u'),password:val('p'),captcha_id:S.cap?.captcha_id,captcha_answer:val('c')});tok=r.access_token;localStorage.setItem('tok',tok);S.me=r.user;nav('home')}catch(e){toast(e.message,1);loadCap()}},
+  forgot(){S.fp={stage:S.fp.id&&S.fp.stage===2?1:1};go('forgot')},
+  async fsend(){try{const r=await api('/auth/forgot-password','POST',{identifier:val('fi')});S.fp={stage:2,id:val('fi')};if(r.dev_otp)toast('Demo OTP: '+r.dev_otp);else toast(r.message);go('forgot')}catch(e){toast(e.message,1)}},
+  async fverify(){try{const r=await api('/auth/verify-otp','POST',{identifier:S.fp.id,otp:val('fo')});S.fp.tok=r.reset_token;S.fp.stage=3;go('forgot')}catch(e){toast(e.message,1)}},
+  async freset(){try{await api('/auth/reset-password','POST',{reset_token:S.fp.tok,new_password:val('n1'),confirm_password:val('n2')});S.fp.stage=4;go('forgot')}catch(e){toast(e.message,1)}},
+  next(){const fs=STEPS[S.step][1];for(const[k,l]of fs){const v=val(k);if(v)S.su[k]=v;else{delete S.su[k];if(!['username','phone'].includes(k))return toast(l+' is required',1)}}S.step++;render()},
+  back(){for(const[k]of STEPS[S.step][1]){const v=val(k);if(v)S.su[k]=v}S.step--;render()},
+  edit(){S.step=0;render()},
+  async submit(){try{const r=await api('/auth/signup','POST',{...S.su,age:+S.su.age,annual_income:+S.su.annual_income});tok=r.access_token;localStorage.setItem('tok',tok);S.cred=r.credentials;S.me=r.user;S.cp=0;go('cred')}catch(e){toast(e.message,1)}},
+  cpw(){S.cp=1;render()},
+  async savepw(){try{await api('/me/change-password','POST',{old_password:S.su.password,new_password:val('np')});S.su.password=val('np');S.cp=0;toast('Password saved');render()}catch(e){toast(e.message,1)}},
+  logout(silent,toLogin){tok=null;localStorage.removeItem('tok');S.me=null;S.d=null;if(silent&&!toLogin)return go('landing');if(toLogin)return A.toLogin();api('/auth/logout','POST').catch(()=>{});go('bye')},
+  search(){const q=val('sq').trim();if(q.length<2)return toast('Type at least 2 characters',1);openCat({query:q},q)},
+  cat(d){openCat(d.slug?{category_slug:d.slug}:{query:d.n},d.n)},
+  async answer(){const a={};document.querySelectorAll('[id^=q_]').forEach(i=>{if(i.value)a[i.id.slice(2)]=i.value});if(!Object.keys(a).length)return toast('Answer at least one question',1);
+    try{S.d=await api(`/discover/${S.d.session_id}/answers`,'POST',{answers:a});render()}catch(e){toast(e.message,1)}},
+  async sub(){try{toast((await api(`/discover/${S.d.session_id}/subscribe`,'POST')).message)}catch(e){toast(e.message,1)}},
+  async cart(d,el){try{await api('/schemes/cart','POST',{scheme_id:+d.id});el.textContent='In cart ✓';toast('Added to scheme cart')}catch(e){toast(e.message,1)}},
+  edp(){S.edit=!S.edit;render()},
+  async savep(){const b={};for(const k of['name','phone','state','annual_income','category','gender','age','education']){const v=val('e_'+k);if(v!=='')b[k]=['annual_income','age'].includes(k)?+v:v}
+    try{S.data=await api('/me','PATCH',b);S.me=S.data;S.edit=0;toast('Profile updated');render()}catch(e){toast(e.message,1)}},
+  async read(d){await api(`/notifications/${d.id}/read`,'POST').catch(()=>{});nav('notifs')},
+  async readall(){await api('/notifications/read-all','POST');nav('notifs')},
+  async unsub(d){await api('/subscriptions/'+d.id,'DELETE');toast('Unsubscribed');nav('subs')},
+  async del(){const p=prompt('Enter your password to permanently delete your account');if(!p)return;try{await api('/me','DELETE',{password:p});toast('Account deleted');A.logout(1)}catch(e){toast(e.message,1)}}
+};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(a&&A[a.dataset.a]){if(a.dataset.a==='read'&&e.target.closest('a'))return;A[a.dataset.a](a.dataset,a)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'){if(e.target.id==='sq')A.search();else if(e.target.classList.contains('cat'))e.target.click();else if(S.view==='login')A.login()}});
+
+/* ---------- boot ---------- */
+(async()=>{const t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.t=t;$('#th').textContent=t==='dark'?'☀️':'🌙';
+  render();
+  api('/meta/options').then(o=>S.opts=o).catch(()=>toast('Cannot reach the backend at '+API+'. Start it with: uvicorn app.main:app --reload',1));
+  if(tok)try{S.me=await api('/me');nav('home')}catch{}})();
+</script>
+</body>
+</html>
